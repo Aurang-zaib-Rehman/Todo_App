@@ -1,24 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Register</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — Tasky</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="logo"><span></span> Tasky</div>
+      <h2>Create account</h2>
+      <p>Get started — it only takes a second</p>
 
-<div class="card">
-  <h2>Register</h2>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="••••••••">
+      </div>
 
-  <input type="email" id="email" placeholder="Email">
-  <input type="password" id="password" placeholder="Password">
-  <button onclick="register()">Register</button>
+      <button class="btn" onclick="register()">Create account</button>
 
-  <div class="link">
-    <a href="index.html">Already have account?</a>
+      <div class="auth-link">
+        Already have one?<a href="index.html">Sign in</a>
+      </div>
+    </div>
   </div>
-</div>
 
-<script src="storage.js"></script>
-<script src="auth.js"></script>
+  <script src="storage.js"></script>
+  <script src="auth.js"></script>
 </body>
 </html>

@@ -1,44 +1,25 @@
 function register() {
-  const email = document.getElementById("email").value;
+  const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  if (!email || !password) {
-    alert("Fill all fields");
-    return;
-  }
+  if (!email || !password) return alert("Please fill all fields");
 
-  let users = getUsers();
+  const users = getUsers();
+  if (users.find(u => u.email === email)) return alert("Email already registered");
 
-  if (users.find(u => u.email === email)) {
-    alert("Email already exists");
-    return;
-  }
-
-  const newUser = {
-    id: Date.now().toString(),
-    email,
-    password
-  };
-
-  users.push(newUser);
+  users.push({ id: Date.now().toString(), email, password });
   saveUsers(users);
 
-  alert("Registered successfully");
+  alert("Account created!");
   window.location.href = "index.html";
 }
 
 function login() {
-  const email = document.getElementById("email").value;
+  const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  let users = getUsers();
-
-  const user = users.find(u => u.email === email && u.password === password);
-
-  if (!user) {
-    alert("Invalid credentials");
-    return;
-  }
+  const user = getUsers().find(u => u.email === email && u.password === password);
+  if (!user) return alert("Invalid email or password");
 
   localStorage.setItem("currentUser", JSON.stringify(user));
   window.location.href = "dashbord.html";
