@@ -10,3 +10,11 @@ function getTodos() {
 function saveTodos(todos) {
   localStorage.setItem("todos", JSON.stringify(todos));
 }
+function isLoggedIn() {
+  try {
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+    return user && user.id && user.email;
+  } catch {
+    return false;
+  }
+}

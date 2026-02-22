@@ -1,23 +1,47 @@
+// === STRONG AUTH GUARD ===
+// Runs immediately — double protection if HTML guard is bypassed
+(function() {
+  try {
+    var u = JSON.parse(localStorage.getItem("currentUser"));
+    if (!u || !u.id || !u.email || typeof u.id !== 'string' || typeof u.email !== 'string') {
+      localStorage.removeItem("currentUser");
+      window.location.replace("index.html");
+    }
+  } catch (e) {
+    localStorage.removeItem("currentUser");
+    window.location.replace("index.html");
+  }
+})();
+
 const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-if (!currentUser) window.location.href = "index.html";
 
 document.getElementById("userEmail").textContent = currentUser.email;
 
 function logout() {
   localStorage.removeItem("currentUser");
-  window.location.href = "index.html";
+  window.location.replace("index.html");
 }
 
 function addTask() {
-  const input = document.getElementById("taskTitle");
-  const title = input.value.trim();
+  const titleInput = document.getElementById("taskTitle");
+  const descInput = document.getElementById("taskDesc");
+  const title = titleInput.value.trim();
+  const description = descInput.value.trim();
+
   if (!title) return;
 
   const todos = getTodos();
-  todos.push({ id: Date.now().toString(), title, userId: currentUser.id });
+  todos.push({
+    id: Date.now().toString(),
+    title,
+    description,
+    userId: currentUser.id,
+    createdAt: Date.now()
+  });
   saveTodos(todos);
 
-  input.value = "";
+  titleInput.value = "";
+  descInput.value = "";
   render();
 }
 
@@ -35,12 +59,24 @@ function render() {
     return;
   }
 
+  // Sort newest first
+  todos.sort((a, b) => b.createdAt - a.createdAt);
+
   taskList.innerHTML = todos.map(task => `
     <div class="task">
-      <span class="task-title">${task.title}</span>
+      <div class="task-body">
+        <span class="task-title">${escapeHtml(task.title)}</span>
+        ${task.description ? `<span class="task-desc">${escapeHtml(task.description)}</span>` : ''}
+      </div>
       <button class="delete-btn" onclick="deleteTask('${task.id}')">✕</button>
     </div>
   `).join("");
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
 }
 
 render();

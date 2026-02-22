@@ -70,7 +70,7 @@ body {
   letter-spacing: 0.05em;
 }
 
-input {
+input, textarea {
   width: 100%;
   padding: 12px 14px;
   background: var(--surface2);
@@ -81,10 +81,11 @@ input {
   font-size: 14px;
   outline: none;
   transition: border-color 0.2s;
+  resize: none;
 }
 
-input:focus { border-color: var(--accent); }
-input::placeholder { color: var(--muted); }
+input:focus, textarea:focus { border-color: var(--accent); }
+input::placeholder, textarea::placeholder { color: var(--muted); }
 
 .btn {
   width: 100%;
@@ -164,9 +165,20 @@ header {
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
+  align-items: flex-start;
 }
 
-.task-form input { margin: 0; flex: 1; }
+.task-form-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-form-fields input,
+.task-form-fields textarea {
+  margin: 0;
+}
 
 .btn-add {
   padding: 12px 20px;
@@ -181,6 +193,8 @@ header {
   white-space: nowrap;
   flex-shrink: 0;
   transition: opacity 0.2s;
+  height: fit-content;
+  margin-top: 0;
 }
 
 .btn-add:hover { opacity: 0.88; }
@@ -200,8 +214,9 @@ header {
   border-radius: 12px;
   padding: 14px 18px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 12px;
   animation: fadeIn 0.2s ease;
 }
 
@@ -210,7 +225,26 @@ header {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.task-title { font-size: 14px; color: var(--text); }
+.task-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.task-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  word-break: break-word;
+}
 
 .delete-btn {
   width: 28px; height: 28px;
@@ -224,6 +258,7 @@ header {
   place-items: center;
   flex-shrink: 0;
   transition: all 0.2s;
+  margin-top: 1px;
 }
 
 .delete-btn:hover { background: rgba(239,68,68,0.12); color: var(--danger); }
