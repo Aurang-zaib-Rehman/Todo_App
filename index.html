@@ -4,13 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login — Tasky</title>
-  <!-- If already logged in, go straight to dashboard -->
-  <script>
-    try {
-      var u = JSON.parse(localStorage.getItem("currentUser"));
-      if (u && u.id && u.email) window.location.replace("dashbord.html");
-    } catch(e) {}
-  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>

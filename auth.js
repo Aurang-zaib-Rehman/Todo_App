@@ -24,8 +24,21 @@ function login() {
   const user = getUsers().find(u => u.email === email && u.password === password);
   if (!user) return alert("Invalid email or password");
 
-  // Store session with timestamp
+
   const session = { id: user.id, email: user.email, loginTime: Date.now() };
   localStorage.setItem("currentUser", JSON.stringify(session));
   window.location.href = "dashbord.html";
 }
+
+try {
+    var u = JSON.parse(localStorage.getItem("currentUser"));
+      if (u && u.id && u.email) window.location.replace("dashbord.html");
+    } catch(e) {}
+
+// try {
+//   var u = JSON.parse(localStorage.getItem("currentUser"));
+//   if (u && u.id && u.email) window.location.replace("dashbord.html");
+//   } catch(e) {}
+
+
+

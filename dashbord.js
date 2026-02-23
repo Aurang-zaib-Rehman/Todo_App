@@ -1,5 +1,3 @@
-// === STRONG AUTH GUARD ===
-// Runs immediately — double protection if HTML guard is bypassed
 (function() {
   try {
     var u = JSON.parse(localStorage.getItem("currentUser"));
@@ -80,3 +78,16 @@ function escapeHtml(str) {
 }
 
 render();
+
+(function() {
+  try {
+    var u = JSON.parse(localStorage.getItem("currentUser"));
+    if (!u || !u.id || !u.email || typeof u.id !== 'string' || typeof u.email !== 'string') {
+      localStorage.removeItem("currentUser"); // clear any corrupted session
+      window.location.replace("index.html");
+      }
+    } catch(e) {
+      localStorage.removeItem("currentUser");
+      window.location.replace("index.html");
+    }
+  })();

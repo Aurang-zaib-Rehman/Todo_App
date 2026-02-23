@@ -4,21 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard — Tasky</title>
-  <!-- Auth guard: redirect before page renders if not logged in -->
-  <script>
-    (function() {
-      try {
-        var u = JSON.parse(localStorage.getItem("currentUser"));
-        if (!u || !u.id || !u.email || typeof u.id !== 'string' || typeof u.email !== 'string') {
-          localStorage.removeItem("currentUser"); // clear any corrupted session
-          window.location.replace("index.html");
-        }
-      } catch(e) {
-        localStorage.removeItem("currentUser");
-        window.location.replace("index.html");
-      }
-    })();
-  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
