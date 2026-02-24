@@ -35,10 +35,10 @@ try {
       if (u && u.id && u.email) window.location.replace("dashbord.html");
     } catch(e) {}
 
-// try {
-//   var u = JSON.parse(localStorage.getItem("currentUser"));
-//   if (u && u.id && u.email) window.location.replace("dashbord.html");
-//   } catch(e) {}
+try {
+  var u = JSON.parse(localStorage.getItem("currentUser"));
+  if (u && u.id && u.email) window.location.replace("dashbord.html");
+  } catch(e) {}
 
 
 
